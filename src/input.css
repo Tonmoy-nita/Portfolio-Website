@@ -1,0 +1,45 @@
+@plugin "@iconify/tailwind4";
+
+@import url("https://fonts.googleapis.com/css2?family=Ovo&family=Outfit:wght@100..900&display=swap");
+@import "tailwindcss";
+
+/* Make the built-in dark: variant use a `.dark` class on any ancestor */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Tailwind v4 design tokens */
+@theme {
+  /* Fonts */
+  --font-ovo: "Ovo", "serif";
+  --font-outfit: "Outfit", "sans-serif";
+
+  /* Optional animation token */
+  --animate-spin_slow: spin 5s linear infinite;
+
+  /* Hover colors → generate bg-light-hover, bg-dark-hover */
+  --color-light-hover: #fcf4ff;
+  --color-dark-hover: #2a004a;
+  --color-dark-theme: #11001f;
+
+  /* Custom shadows → generate shadow-card-edge-black, etc. */
+  --shadow-card-edge-black: 4px 4px 0 #000;
+  --shadow-card-edge-white: 4px 4px 0 #fff;
+
+  /* Keyframes referenced by --animate-spin_slow */
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+}
+
+/* Media reset: vertical-align doesn’t apply to block; keep simple */
+img,
+svg,
+video,
+canvas,
+audio,
+iframe,
+embed,
+object {
+  display: block;
+}
